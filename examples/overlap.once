@@ -1,0 +1,6 @@
+ONCE/1 batch-17 USD 2
+credit P1 10000
+credit P2 10000
+claim A 8000 P1
+claim B 6000 P1
+claim C 6000 P2

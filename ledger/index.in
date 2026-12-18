@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#f7f5ef">
+<title>ONCE | Bank reconciliation</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<!-- Embedded IBM Plex Sans Latin. __LICENSE__ -->
+<header class="mast">
+ <div class="frame bar">
+  <button data-act="menu" aria-label="Views and client files" aria-controls="drawer" aria-expanded="false" class="icon mobile" data-img="menu"></button>
+  <div class="brand"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M1 1h22v20H1z" fill="#22211f"/><path d="M7 6h22v21H7z" fill="#f7f5ef" stroke="#1b1916" stroke-width="1.5"/><path d="M18 7v19" stroke="#a32b1d"/><circle cx="18" cy="16.5" r="4" fill="#1b1916"/></svg>ONCE</div>
+  <nav class="desk" id="nav" aria-label="Views"></nav>
+  <span id="mode"></span>
+  <button class="icon desk" data-act="guide" title="Review guide" aria-label="Review guide" data-img="help"></button>
+  <button class="desk" data-act="user" id="user"></button>
+  <button data-act="export" aria-label="Export review" class="icon mobile" data-img="download"></button>
+ </div>
+</header>
+<div id="shade"></div>
+<aside id="drawer" hidden aria-label="Navigation">
+ <div class="between"><strong>Workspace</strong><button class="icon" aria-label="Close menu" data-act="menu" data-img="x"></button></div>
+ <nav id="mobileNav" aria-label="Views"></nav>
+ <h3>Client files</h3><nav id="mobileClients" aria-label="Select client"></nav>
+ <button data-act="guide"><span data-img="help"></span>Review guide</button><button data-act="user" id="mobileUser"></button>
+</aside>
+<main class="frame">
+ <header class="top">
+  <h1 id="pageTitle">Bank reconciliation</h1>
+  <div class="actions">
+   <div id="clientSwitch">
+    <button id="clientLabel" data-act="clients" aria-expanded="false" aria-controls="clients"></button>
+    <nav id="clients" hidden aria-label="Select client"></nav>
+   </div>
+   <button id="period" data-act="scope" title="View client status"></button>
+   <button class="desk" data-act="export"><span data-img="download"></span>Export review</button>
+  </div>
+ </header>
+ <div id="alerts" role="status"></div><div id="storage" role="alert"></div>
+ <div id="work">
+  <div class="queue">
+   <div id="tools">
+    <div class="tabs" id="tabs"></div>
+    <div class="find"><span data-img="search"></span><input id="query" type="search" autocomplete="off" placeholder="Search credits" aria-label="Search current view"><kbd>/</kbd></div>
+   </div>
+   <div id="board" tabindex="-1"></div>
+   <div class="summaryNote" hidden id="summaryNote">Open invoices exclude local approvals. A file with no exceptions can still have unreviewed credits. Your team completes reconciliation in the ledger.</div>
+   <div id="tail"></div>
+  </div>
+  <section aria-label="Review details" id="panel" tabindex="-1"></section>
+ </div>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading"></dialog>
+<div id="toast" role="status"></div>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<script>__APP__</script>
+</body></html>

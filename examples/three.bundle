@@ -1,0 +1,11 @@
+ONCE/1 day-17 USD 2
+credit P1 10000
+claim A 5000 P1
+ONCE/1 day-17 USD 2
+credit P1 10000
+claim B 5000 P1
+ONCE/1 day-17 USD 2
+credit P1 10000
+credit P2 10000
+claim C 5000 P1
+claim D 5000 P2

@@ -1,0 +1,22 @@
+ONCE-AUDIT/1 01f55989671b924d6195457cb60e89de8f5a84bf24739d545db95adabdf567ca
+conflict A B C
+omit 1
+pay B P1 5000
+pay C P1 5000
+pay D P2 5000
+omit 2
+pay A P1 5000
+pay C P1 5000
+pay D P2 5000
+omit 3
+pay A P1 5000
+pay B P1 5000
+ONCE-PROOF/1 b8d97ec6c9f48ce47718ed2f972fd66d4f6e7d7b7ebd2241abbcb81a0b629aeb A 5000 0 5000
+bound A B C
+others
+low A P1 5000
+low B P1 5000
+low D P2 5000
+high B P1 5000
+high C P1 5000
+high D P2 5000

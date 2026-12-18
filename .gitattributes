@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.csv text eol=lf
+*.once text eol=lf
+*.proof text eol=lf
+*.html text eol=lf
+*.woff2 binary
+*.png binary
+*.gif binary
+*.bundle text eol=lf
+*.audit text eol=lf

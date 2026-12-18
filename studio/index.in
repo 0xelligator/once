@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__' 'sha256-__LEDGER_HASH__'; img-src data:; font-src data:; style-src 'unsafe-inline'; frame-src 'self' about:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#f7f5ef">
+<link rel="icon" href="data:,">
+<title>ONCE / Count each payment once.</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<!-- __NOTICES__ -->
+<main>
+<header>
+ <div class="brand"><svg width="37" height="34" viewBox="0 0 30 28" aria-hidden="true"><path d="M1 1h22v20H1z" fill="#22211f"/><path d="M7 6h22v21H7z" fill="#f7f5ef" stroke="#1b1916" stroke-width="1.5"/><path d="M18 7v19" stroke="#a32b1d"/><circle cx="18" cy="16.5" r="4" fill="#1b1916"/></svg>ONCE</div>
+ <span class="by">ELLIGATOR &nbsp; / &nbsp; EXHIBIT 002</span>
+ <nav><button id="ledger" class="plain">Sample ledger</button><button id="load">Open files <span aria-hidden="true">↑</span></button></nav>
+</header>
+<section class="intro">
+ <div>
+ <h1>Count each payment <em>once<span>.</span></em></h1>
+ <p id="lead">Check which claims the same money can cover.</p></div>
+ <dl id="sums" hidden><div><dt id="incoming">Payments</dt><dd id="totalIn"></dd></div><div><dt id="outgoing">Claims</dt><dd id="totalOut"></dd></div></dl>
+</section>
+<nav id="tabs" aria-label="Cases">
+ <button data-case="three"><i>01</i> Three files</button>
+ <button data-case="overlap"><i>02</i> Overlap</button>
+ <button data-case="field"><i>03</i> Duplicate</button>
+ <button data-case="sepolia"><i>04</i> Base Sepolia</button>
+ <button data-case="custom" hidden>My file</button>
+ <button id="edit" class="plain">Edit<span> records</span></button>
+</nav>
+<div id="compare" role="group" aria-label="Compare files" hidden>
+ <small>Shortfall by combination</small>
+ <button data-pair="12">1 + 2 <span></span></button>
+ <button data-pair="13">1 + 3 <span></span></button>
+ <button data-pair="23">2 + 3 <span></span></button>
+ <button data-pair="123">All three <span></span></button>
+</div>
+<div id="error" role="alert"></div>
+<section id="exhibit">
+ <div class="left">
+  <div id="drawing"></div>
+  <div id="trace" hidden></div><div id="legend"><span>Allocated</span><span>Unused</span><span>Uncovered</span></div>
+ </div>
+ <article id="verdict" aria-live="polite">
+  <small>Minimum shortfall</small>
+  <h2 id="gap"></h2>
+  <p id="why"></p>
+  <button class="primary" id="change"></button>
+ </article>
+</section>
+<section id="question">
+ <div class="who"><label for="focus">Focus</label><select id="focus"></select></div>
+ <div id="explain"></div>
+ <div id="plans" role="group" aria-label="Change the allocation">
+  <button id="first">First</button><button id="last">Last</button>
+ </div>
+</section>
+<div class="commands">
+ <button id="proofView" class="plain">Inspect proof <span aria-hidden="true">↓</span></button>
+ <button id="saveBook" class="plain">Save book</button>
+ <button id="saveProof" class="plain">Save proof</button>
+ <button id="verify" class="plain">Verify a proof</button>
+</div>
+<section id="proof" hidden>
+ <h3>Why the shortfall is exact</h3>
+ <p id="math"></p>
+ <p id="range"></p><p id="independent" hidden></p>
+ <div class="between"><small id="kind">ONCE-PROOF/1</small><div class="drills"><button id="breakPlan">Break a plan</button><button id="alter">Change one unit</button></div></div>
+ <p id="reject" role="status"></p>
+ <pre id="certificate" tabindex="0"></pre>
+</section>
+<details id="notes"><summary>What does this prove?</summary>
+ <p>A credit has a fixed amount. A claim lists the credits it can use. ONCE finds the smallest amount that has to go uncovered, then checks two ways to allocate the money. The focus claim gets as much as possible in one and as little as possible in the other. Both cover the same total.</p>
+ <p>The numbers depend on the records and links you provide. A receipt can be split into whole units. A duplicate payment under a new ID counts as new money. Check source identities before you use this. ONCE cannot establish ownership, settlement or fraud.</p>
+ <p>When you combine files, the same credit ID carries one shared amount. Claim IDs must be unique. Check that the files describe one pool of funds at the same time.</p>
+ <p>The proof is unsigned. Compare it with a book you trust. To check a saved proof separately, run <code>python verify.py book.once book.proof</code> from the project directory.</p>
+</details>
+<footer><span>ELLIGATOR &nbsp; / &nbsp; ONCE 002</span><span>Offline build &nbsp;·&nbsp; Experimental &nbsp;·&nbsp; Unaudited</span></footer>
+<noscript>This verifier needs JavaScript. You can also use verify.py.</noscript>
+</main>
+<dialog id="modal" aria-labelledby="modalName">
+ <div class="between"><h3 id="modalName">Open a file</h3><button class="plain" id="close" aria-label="Close dialog">Close</button></div>
+ <p id="help"></p>
+ <label id="filePick">Select local records <input type="file" id="pick"></label>
+ <label for="input" id="prompt">Records</label>
+ <textarea id="input" spellcheck="false" rows="8"></textarea>
+ <details id="syntax"><summary>File format</summary><p>Enter one scope, an asset and a decimal scale on the first line. Amounts are positive integers. With scale 2, 10000 means 100.00. List credits before claims. After each claim amount, list the credits allowed to cover it. IDs must be unique. Use one space between fields. To combine several books, give each its own header. Keep the same scope, asset and scale across files. The file order matters when verifying.</p></details>
+ <p id="feedback" role="alert"></p>
+ <div class="end"><button id="sample">Use example</button><button id="submit" class="primary">Calculate</button></div>
+</dialog>
+<section id="archive" hidden><div class="return"><button id="back">← Back to ONCE</button><span>ELLIGATOR / EXAMPLE LEDGER</span></div><iframe title="Local sample ledger" id="bookFrame"></iframe></section>
+<script>__SCRIPT__</script>
+</body></html>

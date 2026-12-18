@@ -1,0 +1,5 @@
+ONCE/1 warehouse EUR 2
+credit X 5000
+credit Y 5000
+claim A 5000 X Y
+claim B 5000 X

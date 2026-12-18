@@ -1,0 +1,13 @@
+ONCE-AUDIT/1 d0354c0d47f5100f022f5ae2f4e37d8ba8984f6842f4c935f66acc65a293c30c
+conflict
+ONCE-PROOF/1 109adff8cd3af172f3be621072ff14eebfc005d6b6d5bb3a1a148d8e303191a7 A 0 0 0
+bound
+others
+low A P1 5000
+low B P2 5000
+low C P1 5000
+low D P2 5000
+high A P1 5000
+high B P2 5000
+high C P1 5000
+high D P2 5000

@@ -1,0 +1,8 @@
+ONCE-PROOF/1 a2e18f176a6d22fcf7a06593221c2e8b1cd43621af701c5a325ca5e8ce25e4b4 B 8000 2000 6000
+bound A B C
+others C
+low B P1 10000
+low C P2 10000
+high A P1 4000
+high B P1 6000
+high C P2 10000
