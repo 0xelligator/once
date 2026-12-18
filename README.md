@@ -8,9 +8,11 @@ Each pair of files passes the check. Put all three together and **$50 of invoice
 
 ONCE shows which files conflict and how much is missing. A colleague can check the [424-byte proof](examples/three.audit) offline with a single Python file.
 
-**[Try the offline demo](docs/index.html)** · [Read the verifier](verify.py) · [Check the maths](SPEC.md)
+**[Try ONCE in your browser](https://0xelligator.github.io/once/)** · [Read the verifier](verify.py) · [Check the maths](SPEC.md)
 
-Download the HTML using **Download raw file** and open it in a browser. Try **1 + 2**, **1 + 3**, **2 + 3**, then **All three**. Choose **Let B use P2**. The gap closes without adding a cent.
+Try **1 + 2**, **1 + 3**, **2 + 3**, then **All three**. Choose **Let B use P2**. The gap closes without adding a cent.
+
+To work offline, open [the HTML file](docs/index.html), select **Download raw file** and open the saved copy in your browser.
 
 ![Three payment files with a shared $100 limit and $50 left uncovered](assets/three-files.png)
 
