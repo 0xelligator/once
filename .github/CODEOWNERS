@@ -1,0 +1,6 @@
+# The repository owner reviews changes to the verifier and the acceptance checks.
+/verify.py @0xelligator
+/.github/ @0xelligator
+/scripts/ @0xelligator
+/tests/ @0xelligator
+/ledger/tests/ @0xelligator
