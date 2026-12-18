@@ -8,3 +8,5 @@
 *.gif binary
 *.bundle text eol=lf
 *.audit text eol=lf
+docs/** linguist-generated=true
+ledger/ONCE-Ledger.html linguist-generated=true
