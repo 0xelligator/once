@@ -1,4 +1,4 @@
-![ELLIGATOR / EXHIBIT 002 / ONCE. Count each payment once.](assets/once.png)
+![ELLIGATOR / EXHIBIT 002 / ONCE. Count each payment once.](assets/once-banner.jpg)
 
 # ONCE
 
